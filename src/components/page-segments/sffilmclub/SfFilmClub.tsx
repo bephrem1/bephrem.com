@@ -22,13 +22,28 @@ const SfFilmClub: FunctionComponent<SfFilmClubProps> = ({ titleHref }) => {
 
   return (
     <section className="min-w-0">
-      {titleHref ? (
-        <NextLink href={titleHref} onClick={openTitle} className={`${titleClass} hover:text-neutral-950`}>
-          SF Film Club
-        </NextLink>
-      ) : (
-        <p className={titleClass}>SF Film Club</p>
-      )}
+      <div className="flex items-baseline gap-x-2">
+        {titleHref ? (
+          <NextLink href={titleHref} onClick={openTitle} className={`${titleClass} hover:text-neutral-950`}>
+            SF Film Club
+          </NextLink>
+        ) : (
+          <p className={titleClass}>SF Film Club</p>
+        )}
+        {titleHref ? (
+          <a
+            href="https://luma.com/sffilmclub"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="luma-link text-[0.75rem] font-normal leading-tight sm:text-[0.8125rem]"
+          >
+            <span className="luma-ink">(Luma<span className="luma-star" aria-hidden>✦</span> ↗)</span>
+            <span className="luma-wash" aria-hidden>
+              (Luma<span className="luma-star">✦</span> ↗)
+            </span>
+          </a>
+        ) : null}
+      </div>
 
       <div className="mt-2 flex flex-col gap-1">
         <div className="flex w-full items-baseline gap-x-3 text-[0.8125rem] leading-snug text-neutral-800 sm:text-[0.875rem]">

@@ -250,6 +250,82 @@ input[type='number'] {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.luma-link {
+  position: relative;
+  display: inline-block;
+  color: #a3a3a3;
+}
+
+.luma-star {
+  display: inline-block;
+  margin-left: 0.04em;
+  font-size: 0.58em;
+  line-height: 1;
+  vertical-align: 0.55em;
+}
+
+.luma-ink,
+.luma-wash {
+  transition:
+    opacity 1.15s cubic-bezier(0.4, 0, 0.15, 1),
+    background-position 1.7s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+.luma-wash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    #9aa8d6 0%,
+    #c9a4c6 28%,
+    #e0b39a 52%,
+    #d2c48c 74%,
+    #9eb6d2 100%
+  );
+  background-size: 280% 100%;
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.luma-wash .luma-star {
+  color: transparent;
+  background-image: inherit;
+  background-size: inherit;
+  background-position: inherit;
+  background-repeat: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.luma-link:hover .luma-ink {
+  opacity: 0;
+  transition:
+    opacity 1.05s cubic-bezier(0.33, 0.15, 0.2, 1);
+}
+
+.luma-link:hover .luma-wash {
+  opacity: 1;
+  background-position: 100% 50%;
+  transition:
+    opacity 1.05s cubic-bezier(0.33, 0.15, 0.2, 1),
+    background-position 1.85s cubic-bezier(0.33, 0.15, 0.12, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luma-ink,
+  .luma-wash,
+  .luma-link:hover .luma-ink,
+  .luma-link:hover .luma-wash {
+    transition: none;
+  }
+}
+
 .script-page-out-forward { animation: script-page-out-forward 680ms ease forwards; }
 .script-page-in-forward { animation: script-page-in-forward 680ms ease forwards; }
 .script-page-out-back { animation: script-page-out-back 680ms ease forwards; }
