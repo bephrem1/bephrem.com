@@ -69,6 +69,8 @@ const post: Credit[] = [
   { role: 'Editor', name: 'Mito Noharu' },
   { role: 'Colorist', name: 'George Kamenov' },
   { role: 'Composer', name: 'Momo Ward' },
+  { role: 'Re-Recording Mixer', name: 'Cody Doss' },
+  { role: 'Sound Designer', name: 'Sean Bucheck' }
 ];
 
 const background = [

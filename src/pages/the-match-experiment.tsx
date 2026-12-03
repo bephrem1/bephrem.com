@@ -66,7 +66,7 @@ const crew: Credit[] = [
 ];
 
 const post: Credit[] = [
-  { role: 'Editor', name: 'Mito' },
+  { role: 'Editor', name: 'Mito Noharu' },
   { role: 'Colorist', name: 'George Kamenov' },
   { role: 'Composer', name: 'Momo Ward' },
 ];
