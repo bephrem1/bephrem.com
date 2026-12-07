@@ -179,15 +179,17 @@ const MatchExperimentPage: FunctionComponent<PageProps> = ({ shootingPages, orig
 
           <FilmFrame />
 
-          <div className="mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
-            <h1 className="sm:col-start-1 sm:row-start-1 !text-[0.9375rem] !font-medium !leading-tight tracking-normal sm:!text-base">
-              {film.title}
-            </h1>
-            <p className="mt-1 !text-[0.8125rem] !leading-snug text-neutral-600 sm:col-start-1 sm:row-start-2 sm:!text-[0.875rem]">
-              Short film · Filmed <span className="whitespace-nowrap">{film.filmed}</span> ·{' '}
-              <span className="whitespace-nowrap">Premieres {film.premiere}</span>
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2 sm:col-start-2 sm:row-start-1 sm:mt-0 sm:justify-end">
+          <div className="mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-4">
+            <div>
+              <h1 className="!text-[0.9375rem] !font-medium !leading-tight tracking-normal sm:!text-base">
+                {film.title}
+              </h1>
+              <p className="mt-1 !text-[0.8125rem] !leading-snug text-neutral-600 sm:!text-[0.875rem]">
+                Short film · Filmed <span className="whitespace-nowrap">{film.filmed}</span> ·{' '}
+                <span className="whitespace-nowrap">Premieres {film.premiere}</span>
+              </p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2 sm:mt-0 sm:justify-end">
               <button type="button" onClick={() => setScript('shooting')} className={scriptButtonClass}>
                 Shooting Script
               </button>
