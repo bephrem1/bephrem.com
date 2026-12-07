@@ -1,8 +1,12 @@
+import fs from 'fs';
+import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import { Fragment, type FunctionComponent, type MouseEvent } from 'react';
+import path from 'path';
+import { Fragment, useState, type FunctionComponent, type MouseEvent } from 'react';
 import PosterLightbox from '../../components/page-segments/home/PosterLightbox';
+import ScriptViewer from '../../components/page-segments/narrative/ScriptViewer';
 import { turnToPage, usePageTurnIn } from '../../helpers/page-turn';
 import { useDocumentHeadComponents } from '../../hooks/page-headers';
 import type { EmptyObject } from '../../types/empty';
@@ -102,11 +106,52 @@ const background = [
 
 const WRAP_STILL = '/narrative/the-match-experiment/bts/stills/TME_Wrap_2026-11-15.jpg';
 
+const SHOOTING_SCRIPT = {
+  title: 'Shooting Script',
+  src: '/narrative/the-match-experiment/script/The_Match_Experiment_3rd_Draft_Shooting_2026-09-29.pdf',
+  filename: 'The_Match_Experiment_3rd_Draft_Shooting_2026-09-29.pdf',
+  pageWidth: 1590,
+  pageHeight: 2053
+};
+
+const ORIGINAL_SCRIPT = {
+  title: 'Original Script',
+  src: '/narrative/the-match-experiment/script/The_Match_Experiment_3rd_Draft_2026-09-29.pdf',
+  filename: 'The_Match_Experiment_3rd_Draft_2026-09-29.pdf',
+  pageWidth: 1590,
+  pageHeight: 2057
+};
+
+type ScriptKind = 'shooting' | 'original';
+
+type PageProps = {
+  shootingPages: string[];
+  originalPages: string[];
+};
+
+function readScriptPages(directory: string, publicBase: string) {
+  return fs
+    .readdirSync(path.join(process.cwd(), directory))
+    .filter((name) => name.toLowerCase().endsWith('.jpg'))
+    .sort()
+    .map((name) => `${publicBase}/${name}`);
+}
+
+const scriptButtonClass =
+  'rounded-[2px] bg-black px-5 py-2.5 !text-[0.8125rem] !font-medium !leading-none tracking-normal text-white transition-colors hover:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] sm:px-6 sm:py-3 sm:!text-[0.875rem]';
+
 const labelClass = 'text-[0.75rem] font-medium leading-tight text-neutral-600 sm:text-[0.8125rem]';
 
-const MatchExperimentPage: FunctionComponent<EmptyObject> = () => {
+const MatchExperimentPage: FunctionComponent<PageProps> = ({ shootingPages, originalPages }) => {
   const router = useRouter();
+  const [script, setScript] = useState<ScriptKind | null>(null);
   usePageTurnIn();
+  const openScript =
+    script === 'shooting'
+      ? { ...SHOOTING_SCRIPT, pages: shootingPages }
+      : script === 'original'
+        ? { ...ORIGINAL_SCRIPT, pages: originalPages }
+        : null;
 
   const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -134,14 +179,22 @@ const MatchExperimentPage: FunctionComponent<EmptyObject> = () => {
 
           <FilmFrame />
 
-          <div className="mt-4">
-            <h1 className="!text-[0.9375rem] !font-medium !leading-tight tracking-normal sm:!text-base">
+          <div className="mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+            <h1 className="sm:col-start-1 sm:row-start-1 !text-[0.9375rem] !font-medium !leading-tight tracking-normal sm:!text-base">
               {film.title}
             </h1>
-            <p className="mt-1 !text-[0.8125rem] !leading-snug text-neutral-600 sm:!text-[0.875rem]">
+            <p className="mt-1 !text-[0.8125rem] !leading-snug text-neutral-600 sm:col-start-1 sm:row-start-2 sm:!text-[0.875rem]">
               Short film · Filmed <span className="whitespace-nowrap">{film.filmed}</span> ·{' '}
               <span className="whitespace-nowrap">Premieres {film.premiere}</span>
             </p>
+            <div className="mt-3 flex flex-wrap gap-2 sm:col-start-2 sm:row-start-1 sm:mt-0 sm:justify-end">
+              <button type="button" onClick={() => setScript('shooting')} className={scriptButtonClass}>
+                Shooting Script
+              </button>
+              <button type="button" onClick={() => setScript('original')} className={scriptButtonClass}>
+                Original Script
+              </button>
+            </div>
             {film.logline ? (
               <p className="mt-3 max-w-xl !text-[0.8125rem] !leading-[1.5] text-neutral-950 sm:!text-[0.875rem]">
                 {film.logline}
@@ -223,6 +276,18 @@ const MatchExperimentPage: FunctionComponent<EmptyObject> = () => {
           </p>
         </div>
       </main>
+      <ScriptViewer
+        open={openScript !== null}
+        onOpenChange={(next) => {
+          if (!next) setScript(null);
+        }}
+        title={openScript?.title ?? 'Script'}
+        pages={openScript?.pages ?? []}
+        downloadSrc={openScript?.src ?? ''}
+        filename={openScript?.filename ?? 'script.pdf'}
+        pageWidth={openScript?.pageWidth ?? 1590}
+        pageHeight={openScript?.pageHeight ?? 2053}
+      />
     </>
   );
 };
@@ -277,5 +342,18 @@ const FilmFrame: FunctionComponent<EmptyObject> = () => {
     </div>
   );
 };
+
+export const getStaticProps: GetStaticProps<PageProps> = async () => ({
+  props: {
+    shootingPages: readScriptPages(
+      'public/narrative/the-match-experiment/script/pages',
+      '/narrative/the-match-experiment/script/pages'
+    ),
+    originalPages: readScriptPages(
+      'public/narrative/the-match-experiment/script/original',
+      '/narrative/the-match-experiment/script/original'
+    )
+  }
+});
 
 export default MatchExperimentPage;
