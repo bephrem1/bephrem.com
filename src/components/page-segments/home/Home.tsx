@@ -177,6 +177,26 @@ const Home: FunctionComponent<HomeProps> = ({ previsStills, scriptPages }) => {
 
                 <div className="mt-2 flex flex-col gap-1">
                   <a
+                    href="https://x.com/bephrem/status/2130924540297678898?a=nMfM90DL4nJUnjjSijI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-inherit"
+                  >
+                    <span className="grid w-full grid-cols-[4.75rem_1fr_auto] items-baseline gap-x-6 text-[0.8125rem] leading-snug text-neutral-800 hover:text-neutral-950 sm:text-[0.875rem]">
+                      <span className="block text-left tabular-nums text-neutral-600">
+                        <span className="inline-grid grid-cols-[2ch_auto_2ch_auto_2ch]">
+                          <span className="text-left">12</span>
+                          <span>.</span>
+                          <span className="text-right">9</span>
+                          <span>.</span>
+                          <span className="text-right">26</span>
+                        </span>
+                      </span>
+                      <span className="min-w-0 truncate whitespace-nowrap">The Tech Filmmaking Scene (December 2026)</span>
+                      <span className="shrink-0 text-neutral-500">↗</span>
+                    </span>
+                  </a>
+                  <a
                     href="https://x.com/bephrem/status/2085516034107469882?s=20"
                     target="_blank"
                     rel="noopener noreferrer"
