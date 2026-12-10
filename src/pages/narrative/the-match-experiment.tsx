@@ -30,7 +30,7 @@ const film = {
   premiere: 'March 2027',
   logline: '',
   src: '',
-  poster: ''
+  poster: '/narrative/the-match-experiment/video/TME_Poster_Still_12.10.26.png'
 };
 
 const written: Credit[] = [
